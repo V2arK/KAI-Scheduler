@@ -228,6 +228,12 @@ spec:
       {{- end }}
     args:
       genericKartaFallback: {{ .Values.podgrouper.genericKartaFallback }}
+      {{- if .Values.podgrouper.defaultPrioritiesConfigMapName }}
+      defaultPrioritiesConfigMapName: {{ .Values.podgrouper.defaultPrioritiesConfigMapName | quote }}
+      {{- end }}
+      {{- if .Values.podgrouper.defaultPrioritiesConfigMapNamespace }}
+      defaultPrioritiesConfigMapNamespace: {{ .Values.podgrouper.defaultPrioritiesConfigMapNamespace | quote }}
+      {{- end }}
 
   podGroupController:
     service:

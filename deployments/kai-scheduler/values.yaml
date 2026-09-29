@@ -100,6 +100,10 @@ podgrouper:
     # tag: ""  # Optional: Override global.tag or Chart.AppVersion
   queueLabelKey: "kai.scheduler/queue"
   genericKartaFallback: true
+  # ConfigMap holding the default priority and preemptibility per workload GroupKind.
+  # Both name and namespace must be set for pod-grouper to load it; leave empty to disable.
+  defaultPrioritiesConfigMapName: ""
+  defaultPrioritiesConfigMapNamespace: ""
   affinity: {}
   # PDB is created only when pod-grouper replicas > 1 (operator.replicaCount / podGrouper.replicas).
   # For HA: set operator.replicaCount: 2 (or override podGrouper.replicas in Config).

@@ -1,0 +1,3 @@
+kind: Added
+body: |-
+  Expose podgrouper.defaultPrioritiesConfigMapName and podgrouper.defaultPrioritiesConfigMapNamespace chart values to set the pod-grouper default priorities ConfigMap

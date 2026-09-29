@@ -1,0 +1,60 @@
+# Copyright 2025 NVIDIA CORPORATION
+# SPDX-License-Identifier: Apache-2.0
+
+suite: test podgrouper default priorities configmap configuration
+
+set:
+  kaiConfigDeployer:
+    enabled: false
+  kaiConfig:
+    render: true
+templates:
+  - kai-config.yaml
+tests:
+  - it: should omit both fields when nothing is set
+    asserts:
+      - notExists:
+          path: spec.podGrouper.args.defaultPrioritiesConfigMapName
+      - notExists:
+          path: spec.podGrouper.args.defaultPrioritiesConfigMapNamespace
+
+  - it: should render both fields when both are set
+    set:
+      podgrouper.defaultPrioritiesConfigMapName: default-priorities
+      podgrouper.defaultPrioritiesConfigMapNamespace: kai-scheduler
+    asserts:
+      - equal:
+          path: spec.podGrouper.args.defaultPrioritiesConfigMapName
+          value: default-priorities
+      - equal:
+          path: spec.podGrouper.args.defaultPrioritiesConfigMapNamespace
+          value: kai-scheduler
+
+  - it: should render only the name when the namespace is unset
+    set:
+      podgrouper.defaultPrioritiesConfigMapName: default-priorities
+    asserts:
+      - equal:
+          path: spec.podGrouper.args.defaultPrioritiesConfigMapName
+          value: default-priorities
+      - notExists:
+          path: spec.podGrouper.args.defaultPrioritiesConfigMapNamespace
+
+  - it: should render only the namespace when the name is unset
+    set:
+      podgrouper.defaultPrioritiesConfigMapNamespace: kai-scheduler
+    asserts:
+      - notExists:
+          path: spec.podGrouper.args.defaultPrioritiesConfigMapName
+      - equal:
+          path: spec.podGrouper.args.defaultPrioritiesConfigMapNamespace
+          value: kai-scheduler
+
+  - it: should not disturb the sibling arg
+    set:
+      podgrouper.defaultPrioritiesConfigMapName: default-priorities
+      podgrouper.defaultPrioritiesConfigMapNamespace: kai-scheduler
+    asserts:
+      - equal:
+          path: spec.podGrouper.args.genericKartaFallback
+          value: true
